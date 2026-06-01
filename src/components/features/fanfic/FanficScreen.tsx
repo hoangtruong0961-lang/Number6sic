@@ -92,7 +92,7 @@ const FanficScreen: React.FC<FanficScreenProps> = ({ onNavigate, onGameStart, in
   const [isGeneratingFromKnowledge, setIsGeneratingFromKnowledge] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const txtFileInputRef = useRef<HTMLInputElement>(null);
-  const [bgImage, setBgImage] = useState<string | null>("https://i.ibb.co/cS6YkxK1/f0c7caebe311a0c1e0e5e7a3ca5599e7.jpg");
+  const [bgImage, setBgImage] = useState<string | null>(null);
   const bgBlur = dbService.getKeyValueSync('ark_v2_bg_blur') !== false && dbService.getKeyValueSync('ark_v2_bg_blur') !== 'false';
   
   useEffect(() => {
@@ -148,7 +148,7 @@ const FanficScreen: React.FC<FanficScreenProps> = ({ onNavigate, onGameStart, in
           if (legacyBg) {
             setBgImage(legacyBg);
           } else {
-            setBgImage("https://i.ibb.co/cS6YkxK1/f0c7caebe311a0c1e0e5e7a3ca5599e7.jpg");
+            setBgImage(null);
           }
         });
       }

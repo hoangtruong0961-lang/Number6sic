@@ -58,7 +58,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ onNavigate, fromGame, i
   const [newMutedColor, setNewMutedColor] = useState('#64748b');
   const [manualColorOverride, setManualColorOverride] = useState(false);
 
-  const [bgImage, setBgImage] = useState<string | null>("https://i.ibb.co/cS6YkxK1/f0c7caebe311a0c1e0e5e7a3ca5599e7.jpg");
+  const [bgImage, setBgImage] = useState<string | null>(null);
   const bgBlur = dbService.getKeyValueSync('ark_v2_bg_blur') !== false && dbService.getKeyValueSync('ark_v2_bg_blur') !== 'false';
 
   useEffect(() => {
@@ -77,7 +77,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ onNavigate, fromGame, i
         if (legacyBg) {
           setBgImage(legacyBg);
         } else {
-          setBgImage("https://i.ibb.co/cS6YkxK1/f0c7caebe311a0c1e0e5e7a3ca5599e7.jpg");
+          setBgImage(null);
         }
       }
 
